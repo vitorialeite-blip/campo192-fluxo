@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo Vertical – Campo 192 a partir da Query (Metabase)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #0b1220; color: #e6edf7; margin: 0; }
+    header { padding: 20px; border-bottom: 1px solid #1f2a44; }
+    h1 { margin: 0; font-size: 20px; }
+    .subtitle { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+    .wrap { padding: 20px; }
+    .panel { background: #0f1629; padding: 20px; border-radius: 12px; }
+    .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .legend-item { background: #0c1323; padding: 12px; border-radius: 10px; border: 1px dashed #2b3657; font-size: 13px; }
+    .mermaid { background: #0c1323; padding: 16px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rotina diaria – Campo 192 a partir da Query (Metabase)</h1>
+    <div class="subtitle">Fluxo vertical do processo diário</div>
+  </header>
+  <div class="wrap">
+    <div class="panel">
+      <div class="mermaid">
+flowchart TD
+  A([Início]) --> B[Puxar base diária da query no Metabase]
+  B --> C[Carregar base do dia]
+  C --> D[Identificar tipo de loja]
+  D --> E{Loja é TRAY ou BAG?}
+  E -- Sim --> F{Campo atual = Herdar perfil?}
+  E -- Não --> G{Campo atual = Herdar perfil?}
+  F -- Sim --> H[Definir campo 192 = Sim]
+  F -- Não --> I[Manter valor atual]
+  G -- Sim --> J[Definir campo 192 = Não]
+  G -- Não --> I
+  H --> K[Consolidar resultados]
+  J --> K
+  I --> K
+  K --> L[Finalizar rotina e salvar log]
+  L --> M([Fim])
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><b>Fonte da base</b><br/>Query no Metabase (execução diária).</div>
+        <div class="legend-item"><b>Regra</b><br/>TRAY e BAG = campo 192 "Sim" se estiver como "Herdar perfil". Outras lojas = campo 192 "Não" se estiver como "Herdar perfil". Caso contrário, manter valor atual.</div>
+        <div class="legend-item"><b>Saídas</b><br/>Atualizações aplicadas + log do dia (CSV/Excel).</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+</body>
+</html>
